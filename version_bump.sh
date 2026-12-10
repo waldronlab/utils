@@ -1,7 +1,8 @@
 #!/bin/bash
 #
 # Increment the patch (z) component of the Version field in DESCRIPTION and
-# commit the change. If CITATION.cff (or citation.cff) exists, its top-level
+# commit the change. An existing Date field is set to today (none is added).
+# If CITATION.cff (or citation.cff) exists, its top-level
 # `version:` key is updated to match.
 #
 # usage: version_bump.sh
@@ -83,6 +84,21 @@ sed -E "s/^Version:.*$/Version: $new_version/" "$desc_file" > "$tmpdir/desc"
 if ! grep -qE "^Version: $new_version_re$" "$tmpdir/desc"; then
     echo "Failed to update version in $desc_file" >&2
     exit 1
+fi
+
+# Set an existing Date field to today; don't add one if absent
+n_date=$(grep -cE '^Date:' "$tmpdir/desc" || true)
+if [[ "$n_date" -gt 1 ]]; then
+    echo "Multiple Date fields in $desc_file" >&2
+    exit 1
+elif [[ "$n_date" -eq 1 ]]; then
+    today=$(date +%Y-%m-%d)
+    sed -E "s/^Date:.*$/Date: $today/" "$tmpdir/desc" > "$tmpdir/desc.date"
+    if ! grep -qE "^Date: $today$" "$tmpdir/desc.date"; then
+        echo "Failed to update Date in $desc_file" >&2
+        exit 1
+    fi
+    mv "$tmpdir/desc.date" "$tmpdir/desc"
 fi
 
 files_to_commit=("$desc_file")
