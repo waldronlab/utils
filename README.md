@@ -42,8 +42,10 @@ Most scripts assume a local Bioconductor working tree rooted at `~/bioc` and SSH
 
 - `biocreview.sh <package_dir>`  
   Runs package build/check/BiocCheck using local aliases from `~/.bash_aliases`.
-- `testplatforms.sh [r-version]`  
-  Builds and checks `BiocManager` against one or more local R builds (defaults: `4-4`, `4-5`, `devel`).
+- `testplatforms.sh [-p package_dir] [r-version ...]`  
+  Installs a package's dependencies, then builds and checks it with `R CMD check --as-cran`
+  against one or more local R builds, each with its own `~/R/r-<version>` library
+  (defaults: `~/bioc/BiocManager`; `4-5`, `4-6`, `devel`).
 - `TestBiocManager.sh`  
   Builds/checks `BiocManager` across local old/release/devel R setups.
 - `anvil_test_all.sh`  
