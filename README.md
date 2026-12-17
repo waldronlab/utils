@@ -42,7 +42,7 @@ Most scripts assume a local Bioconductor working tree rooted at `~/bioc` and SSH
 
 - `biocreview.sh <package_dir>`  
   Runs package build/check/BiocCheck using local aliases from `~/.bash_aliases`.
-- `testplatforms.sh [-p package_dir] [r-version ...]`  
+- `test_cran_pkg.sh [-p package_dir] [r-version ...]`  
   Installs a package's dependencies, then builds and checks it with `R CMD check --as-cran`
   against one or more local R builds, each with its own `~/R/r-<version>` library
   (defaults: `~/bioc/BiocManager`; `4-5`, `4-6`, `devel`).
@@ -80,7 +80,7 @@ Run scripts from your Bioconductor working directory context:
 ```bash
 bash ./utils/find_list_packages.sh software
 bash ./utils/fix_repos.sh software replace
-bash ./utils/testplatforms.sh 4-5
+bash ./utils/test_cran_pkg.sh 4-5
 ```
 
 Some scripts source `./utils/setBIOC.sh`, so they expect to run from a directory where `utils/` is a direct child (commonly `~/bioc`).

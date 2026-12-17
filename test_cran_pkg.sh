@@ -3,7 +3,7 @@
 # Build and check an R package with `R CMD check --as-cran` against local R
 # builds in ~/src/svn/r-<version>, each with its own library ~/R/r-<version>.
 #
-# Usage: testplatforms.sh [-p package_dir] [r-version ...]
+# Usage: test_cran_pkg.sh [-p package_dir] [r-version ...]
 #   -p  package source directory (default: ~/bioc/BiocManager)
 #   r-version  one or more of e.g. 4-5 4-6 devel (default: 4-5 4-6 devel)
 
